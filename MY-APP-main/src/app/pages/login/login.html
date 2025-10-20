@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Authentification</title>
+  <link rel="stylesheet" href="login.css">
+</head>
+<script>
+const form = document.getElementById("loginForm");
+
+form.addEventListener("submit", async (e) => {
+  e.preventDefault(); // Empêche la page de se recharger
+
+  const username = form.username.value;
+  const password = form.password.value;
+
+  try {
+    const res = await fetch("http://localhost:3000/login", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ username, password })
+    });
+
+    const data = await res.json();
+
+    if (res.ok) {
+      // ✅ Stocker le token dans localStorage
+      localStorage.setItem("token", data.token);
+
+      alert("Connexion réussie !");
+      // Rediriger vers le dashboard
+      window.location.href = "/src/app/pages/login.html";
+    } else {
+      alert(data.message); // affichage message d’erreur
+    }
+  } catch (err) {
+    console.error(err);
+    alert("Erreur serveur");
+  }
+});
+</script>
+
+<body>
+  <div class="login-box">
+    <h2>Connexion</h2>
+    <form action="/login" method="POST">
+      <div class="user-box">
+        <input type="text" name="username" required>
+        <label>Nom d'utilisateur</label>
+      </div>
+      <div class="user-box">
+        <input type="password" name="password" required>
+        <label>Mot de passe</label>
+      </div>
+      <button type="submit" onclick="document.location='/src/app/dashboard/dashboard.html'">Se connecter</button>
+    </form>
+  </div>
+</body>
+</html>
